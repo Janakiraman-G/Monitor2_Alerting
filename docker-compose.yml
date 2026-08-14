@@ -4,8 +4,8 @@ services:
     ports:
       - 9090:9090
     volumes:
-      - ./promethues.yml:/etc/promethues/prometheus.yml
-      - ./aleart_rules.yml:/etc/promethues/alert_rules.yml
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./alert_rules.yml:/etc/prometheus/alert_rules.yml
 
   node_exporter:
     image: prom/node-exporter:latest
@@ -39,4 +39,3 @@ services:
     ports: ["9093:9093"]
     volumes:
       - ./alertmanager.yml:/etc/alertmanager/alertmanager.yml
-      
