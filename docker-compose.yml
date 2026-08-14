@@ -16,7 +16,7 @@ services:
 
     # added pid to the node exporter service to the docker-compose.yml file
     pid: "host"
-    
+
     # added volumes to the node exporter service to the docker-compose.yml file
     volumes:
       - /proc:/host/proc:ro
@@ -30,7 +30,7 @@ services:
       - '--collector.filesystem.ignored-fs-types=^(autofs|binfmt_misc|bpf|cgroup2?|configfs|debugfs|devpts|devtmpfs|efivarfs|fusectl|fuse\.lxcfs|hugetlbfs|mqueue|nsfs|overlay|proc|pstore|rpc_pipefs|securityfs|selinuxfs|sysfs|tmpfs|tracefs|9p)$'
     restart: unless-stopped
 
-
+# added grafana service to the docker-compose.yml file
   grafana:
     image: grafana/grafana:latest
     ports:
@@ -40,6 +40,7 @@ services:
         - GF_SECURITY_ADMIN_PASSWORD=admin
     depends_on: [prometheus]
 
+# added alertmanager service to the docker-compose.yml file
   alertmanager:
     image: prom/alertmanager
     ports: ["9093:9093"]
