@@ -7,13 +7,17 @@ services:
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml
       - ./alert_rules.yml:/etc/prometheus/alert_rules.yml
-      
+
 # added node exporter service to the docker-compose.yml file
   node_exporter:
     image: prom/node-exporter:latest
     ports:
       - 9100:9100
+
+    # added pid to the node exporter service to the docker-compose.yml file
     pid: "host"
+    
+    # added volumes to the node exporter service to the docker-compose.yml file
     volumes:
       - /proc:/host/proc:ro
       - /sys:host/sys:ro
