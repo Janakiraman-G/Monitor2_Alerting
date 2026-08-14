@@ -1,0 +1,42 @@
+services:
+  prometheus:
+    image: prom/prometheus
+    ports:
+      - 9090:9090
+    volumes:
+      - ./promethues.yml:/etc/promethues/prometheus.yml
+      - ./aleart_rules.yml:/etc/promethues/alert_rules.yml
+
+  node_exporter:
+    image: prom/node-exporter:latest
+    ports:
+      - 9100:9100
+    pid: "host"
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:host/sys:ro
+      - /:/rootfs:ro
+    command:
+      - '--path.procfs=/host/proc'
+      - '--path.sysfs=/host/sys'
+      # Ignore virtual and WSL Docker mount points that cause duplicate metrics
+      - '--collector.filesystem.ignored-mount-points=^/(sys|proc|dev|host|run|mnt/wsl|mnt/docker-desktop|mnt/docker-desktop-bind-mounts|mnt/containers).*'
+      - '--collector.filesystem.ignored-fs-types=^(autofs|binfmt_misc|bpf|cgroup2?|configfs|debugfs|devpts|devtmpfs|efivarfs|fusectl|fuse\.lxcfs|hugetlbfs|mqueue|nsfs|overlay|proc|pstore|rpc_pipefs|securityfs|selinuxfs|sysfs|tmpfs|tracefs|9p)$'
+    restart: unless-stopped
+
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - 3000:3000
+    environment:
+        - GF_SECURITY_ADMIN_USER=admin
+        - GF_SECURITY_ADMIN_PASSWORD=admin
+    depends_on: [prometheus]
+
+  alertmanager:
+    image: prom/alertmanager
+    ports: ["9093:9093"]
+    volumes:
+      - ./alertmanager.yml:/etc/alertmanager/alertmanager.yml
+      
