@@ -1,0 +1,12 @@
+groups:
+  - name: node_alerts
+    rules:
+      - alert: High CPU Usage
+        # prometheus query PromQL expression to check if CPU usage is above 80% for more than 1 minute
+        expr: rate(node_cpu_seconds_total{mode="idle"}[5m]) < 0.1
+        for: 10s
+        labels:
+          severity: warning
+        annotation:  
+          summary: High CPU usage detected"
+          description: "CPU usage < 80% for more than 1 minute"
