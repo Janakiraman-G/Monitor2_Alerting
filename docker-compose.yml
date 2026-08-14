@@ -1,4 +1,5 @@
 services:
+# added prometheus service to the docker-compose.yml file
   prometheus:
     image: prom/prometheus
     ports:
@@ -6,7 +7,8 @@ services:
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml
       - ./alert_rules.yml:/etc/prometheus/alert_rules.yml
-
+      
+# added node exporter service to the docker-compose.yml file
   node_exporter:
     image: prom/node-exporter:latest
     ports:
